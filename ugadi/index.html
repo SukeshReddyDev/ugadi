@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ugadi Emotional Journey</title>
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+</head>
+
+<body>
+    <!-- Cinematic Intro -->
+    <div id="cinematic-intro" class="cinematic-overlay">
+        <h1 id="intro-text" class="cinematic-text glow-text"></h1>
+    </div>
+
+    <!-- Background Elements -->
+    <div id="particles-js"></div>
+
+    <!-- Subtle Floating Emojis in Background -->
+    <div class="background-floaters">
+        <span class="floater f1">✨</span>
+        <span class="floater f2">🌸</span>
+        <span class="floater f3">�</span>
+        <span class="floater f4">🌿</span>
+    </div>
+
+    <audio id="bg-music" loop crossorigin="anonymous">
+        <source src="https://upload.wikimedia.org/wikipedia/commons/3/30/Debussy_-_Reverie.ogg" type="audio/ogg">
+    </audio>
+    <audio id="typing-sound" loop>
+        <source src="https://assets.mixkit.co/sfx/preview/mixkit-keyboard-typing-1386.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="pop-sound">
+        <source src="https://assets.mixkit.co/sfx/preview/mixkit-modern-click-box-check-1120.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="sparkle-sound">
+        <source src="https://assets.mixkit.co/sfx/preview/mixkit-magical-coin-win-1936.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Main Content Container with transition scaling -->
+    <div id="screen-container">
+        <!-- Magic Cursor Element -->
+        <div id="magic-cursor"></div>
+
+        <main class="scroll-container hidden" id="main-content">
+
+            <!-- Section 1: Name Input -->
+            <section class="scroll-section" id="sec-input">
+                <div class="glass-card section-card">
+                    <h1 id="welcome-text">Ugadi <br> <span class="highlight-gold">✨ 2026 ✨</span></h1>
+                    <p class="sub-text fade-in-delay-medium">Before we begin, who is this special message for?</p>
+                    <div class="input-group">
+                        <input type="text" id="name-input" placeholder="Enter your name..." autocomplete="off">
+                        <span class="error-msg" id="name-error">Please enter your name 🌸</span>
+                    </div>
+                    <button id="reveal-btn" class="primary-btn button-pulse click-sound">Begin Journey ✨</button>
+                    <div class="scroll-indicator fade-in-delay-slow" style="opacity:0;" id="input-scroll-hint">
+
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 2: Night Sky Moment (Slow & Calm) -->
+            <section class="scroll-section night-sky" id="sec-nightsky">
+                <div class="transparent-card">
+                    <h2 class="glow-text flicker fade-in-delay-fast">Take a moment...</h2>
+                    <h3 class="glow-text text-shadow fade-in-delay-medium" style="margin-top:20px;">This year is <span
+                            class="highlight-gold">yours</span> ✨</h3>
+                    <div class="scroll-indicator fade-in-delay-slow">
+                        <p>Scroll down gently 👇</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 3: Silence Moment (The Pause) -->
+            <section class="scroll-section silence-moment" id="sec-silence">
+                <div class="transparent-card">
+                    <h2 class="silence-text fade-in-delay-slow">Just for you...</h2>
+                    <h2 class="silence-text fade-in-delay-slow">Scroll Down gently...</h2>
+
+                </div>
+            </section>
+
+            <!-- Section 4: Heartfelt Connection -->
+            <section class="scroll-section" id="sec-connection">
+                <div class="glass-card connection-card">
+                    <p class="emotional-text fade-in-delay-fast">No matter where life takes us, our friendship stays
+                        <span class="highlight-gold bold-text">strong</span> ❤️
+                    </p>
+                    <div class="highlight-box fade-in-delay-medium">
+                        <h1 id="you-matter-text" class="glow-text huge-text"></h1>
+                        <p class="subtext fade-in-delay-slow" style="margin-top: 10px;">You are one of the best people
+                            in my life 💖</p>
+                    </div>
+                    <div class="scroll-indicator fade-in-delay-slow">
+                        <p>Keep going 👇</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 5: The Climax (Eye Focus Effect Triggered Here) -->
+            <section class="scroll-section climax-section" id="sec-climax">
+                <div class="glass-card reveal-card" style="z-index: 10;"> <!-- High z-index to stay above dimmer -->
+                    <h1 id="greeting-title" class="gradient-text glow-text huge-text super-shine"></h1>
+                    <p id="climax-msg" class="climax-subtext fade-in-delay-medium glow-text">This year will be <span
+                            class="highlight-gold bold-text">amazing</span> ✨</p>
+                    <p class="blessing-text fade-in-delay-slow">May this Ugadi bring you prosperity, health, and
+                        happiness 🌿</p>
+                    <div class="scroll-indicator fade-in-delay-slow">
+                        <p>Scroll down 👇</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 6: Signature Moment & Gift -->
+            <section class="scroll-section" id="sec-surprise">
+                <div class="glass-card">
+                    <h2 id="signature-text" class="signature-text glow-text fade-in-delay-fast"></h2>
+                    <p class="reflection-text fade-in-delay-medium" style="margin-top:20px;">"New year, new hopes, new
+                        beginnings 🌱"</p>
+
+                    <div class="gift-area fade-in-delay-slow">
+                        <p class="subtext">A small token for you. Open it.</p>
+                        <div class="gift-container" id="gift-box">
+                            <div class="gift-top"></div>
+                            <div class="gift-bottom"></div>
+                        </div>
+                    </div>
+
+                    <div id="gift-message" class="gift-message hidden">
+                        <h3 class="glow-text glow-flicker">You bring light to every room! ✨</h3>
+                    </div>
+
+                    <div class="scroll-indicator final-scroll hidden" id="final-scroll-indicator">
+                        <p>Scroll to the end 👇</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 7: Peaceful Ending -->
+            <section class="scroll-section" id="sec-ending">
+                <div class="transparent-card ending-card">
+                    <div class="decor-image fade-in-delay-fast">🪔 🌸 🪔</div>
+                    <h2 class="peaceful-text fade-in-delay-medium glow-text text-shadow">Stay happy, stay blessed 🌸
+                    </h2>
+                    <p class="credits fade-in-delay-slow" style="margin-top: 40px; opacity: 0.6;">Made with ❤️ by Sukesh
+                        Reddy</p>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
